@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      
+
       - name: Get tag version
         id: tag
         run: |
@@ -92,8 +92,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python: "3.9"
-            robotframework: "5.0.1"
           - python: "3.10"
             robotframework: "6.1.1"
           - python: "3.11"
@@ -134,7 +132,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - name: Build package
         run: |
           pip install -U pip build
@@ -151,7 +149,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - uses: actions/download-artifact@v4
         with:
           name: dist
@@ -192,9 +190,9 @@ jobs:
           name: Pabot ${{ needs.validate-version.outputs.version }}
           body: |
             ## Pabot ${{ needs.validate-version.outputs.version }}
-            
+
             Released to PyPI: https://pypi.org/project/robotframework-pabot/${{ needs.validate-version.outputs.version }}/
-            
+
             ### Installation
             ```bash
             pip install robotframework-pabot==${{ needs.validate-version.outputs.version }}
