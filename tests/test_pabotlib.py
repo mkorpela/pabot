@@ -159,8 +159,20 @@ class PabotLibTests(unittest.TestCase):
         lib.release_lock("lock2")
         lib.release_lock("lockname")
 
+    def test_release_locks_clears_all_acquisitions_for_one_caller(self):
+        lib = pabotlib._PabotLib()
+        for _ in range(3):
+            self.assertTrue(lib.acquire_lock("shared", "first"))
+        self.assertTrue(lib.acquire_lock("other", "second"))
+        lib.release_lock("shared", "first")
+        self.assertFalse(lib.acquire_lock("shared", "second"))
+        lib.release_locks("first")
+        self.assertTrue(lib.acquire_lock("shared", "second"))
+        self.assertFalse(lib.acquire_lock("other", "first"))
+
     def test_releasing_lock_on_close(self):
         lib = pabotlib.PabotLib()
+        self.assertTrue(lib.acquire_lock("somelock"))
         self.assertTrue(lib.acquire_lock("somelock"))
         self.assertTrue(lib.acquire_lock("somelock2"))
         self.assertTrue("somelock" in lib._locks)
