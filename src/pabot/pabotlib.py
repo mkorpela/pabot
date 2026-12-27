@@ -101,9 +101,7 @@ class _PabotLib(object):
         # type: (str) -> None
         for key in list(self._locks.keys()):
             if self._locks[key][0] == caller_id:
-                self._locks[key] = (caller_id, self._locks[key][1] - 1)
-                if self._locks[key][1] == 0:
-                    del self._locks[key]
+                del self._locks[key]
 
     def acquire_value_set(self, caller_id, *tags):
         if not self._values:
@@ -486,7 +484,7 @@ class PabotLib(_PabotLib):
 
     def release_locks(self):
         """
-        Release all locks called by instance.
+        Release all locks held by this caller, including locks acquired multiple times.
         [https://pabot.org/PabotLib.html?ref=log#release-locks|Open online docs.]
         """
         self._run_with_lib("release_locks", self._my_id)
